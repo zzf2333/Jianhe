@@ -2,7 +2,7 @@
 name: jianhe
 description: 以人为唯一主体的 AI 工作核心（CORE.md）有界演进与跨 Agent 可替换投影引擎（支持 Pi、Codex、Claude Code、Antigravity agy 等）。当用户说“渐合一下”“首次梳理我的工作核心/提纯现有规则”“把刚才这条要求记入候选”“复盘最近使用与配置漂移”“评估这个方法/工具适不适合我并同步各工具”“检查之前的优化有没有用、清理过期规则”或换模型/换工具对齐工作流时使用。
 metadata:
-  version: "0.0.6"
+  version: "0.0.7"
 ---
 
 # Jianhe（渐合）：用户核心演进与跨宿主刚度编译
