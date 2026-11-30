@@ -1,115 +1,95 @@
 # Jianhe (渐合)
 
-**A Human-Centric Engineering Core Compiler for Coding Agents — Distill your durable User Core once, and compile replaceable exoskeletons across Claude Code, Codex, Google Antigravity (`agy`), and Pi.**
+**Let AI gradually fit the way you work — instead of bending your workflow around every new tool.**
 
-[简体中文](./README.md) · **English**
-
-[![Release](https://img.shields.io/badge/release-v0.0.6%20(Pre--release)-0969da)](https://github.com/zzf2333/Jianhe/releases/tag/v0.0.6)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2da44e)](./LICENSE)
-[![Runtime](https://img.shields.io/badge/runtime-Zero%20(Pure%20Skill)-8250df)](./skill/jianhe/SKILL.md)
-[![Hosts](https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity%20(agy)%20%7C%20Pi-57606a)](./skill/jianhe/references/hosts.md)
-
-[Quick Install](#1-install--upgrade) · [Download ZIP](https://github.com/zzf2333/Jianhe/releases/download/v0.0.6/jianhe-v0.0.6.zip) · [Release & Checksums](https://github.com/zzf2333/Jianhe/releases/tag/v0.0.6) · [Issues](https://github.com/zzf2333/Jianhe/issues) · [Discussions](https://github.com/zzf2333/Jianhe/discussions)
+[简体中文](./README.md) · English · `v0.0.7` Pre-release · [Download ZIP](https://github.com/zzf2333/Jianhe/releases/download/v0.0.7/jianhe-v0.0.7.zip) · [Issues](https://github.com/zzf2333/Jianhe/issues) · [Discussions](https://github.com/zzf2333/Jianhe/discussions)
 
 ---
 
-## Why Jianhe?
+## Why Jianhe
 
-Coding agents and frontier models churn every few weeks. Tweaking ad-hoc prompt patches around one tool leads to two traps: switching harnesses forces a painful rebuild, while reactive patches turn temporary tool workarounds (like manually pasting `git diff` across subagents) into permanent bloat inside `CLAUDE.md`, `AGENTS.md`, or `GEMINI.md` — diluting model attention and silently hitting hard byte caps (such as Antigravity's `24,000-byte` truncation limit).
+The hardest part of working with coding agents today is rarely the code itself — it is maintaining the harness around them.
 
-**Jianhe** starts from a first-principles premise: **Models and agents expire; only your own engineering core compounds.**
+Every time you try a new agent (Claude Code, Codex, Antigravity, Pi) or a frontier model shifts its behavior, half of your carefully tuned prompts, subagents, and guardrails stop fitting. Worse, instructions tend to grow in only one direction: a mistake happens, you add a warning; context drops between tasks, you form a habit of pasting `git diff` by hand and write that workaround into your global rules. Months later, `CLAUDE.md` or `AGENTS.md` turns into a fragile graveyard of patches nobody dares to delete, diluting the model's attention when it matters most.
 
-| Ad-Hoc Harness Tweaking | Jianhe Core Compiler |
+**Jianhe** is built on a simple conviction: **Models and agents expire; only your own engineering core compounds.**
+
+What outcomes you prioritize, where you set your quality bar, how you slice and verify work, and which actions must never cross trust boundaries — those belong to you, not to any single tool. Jianhe keeps that human core clean and durable, treating every agent harness as a replaceable exoskeleton.
+
+---
+
+## How It Thinks
+
+- **One durable core, replaceable configs**: `.jianhe/CORE.md` is your single source of truth — plain, readable, and owned by you. It holds only concrete, testable working standards confirmed in your own words, never vague slogans ("write clean code") or black-box personality guesses. Agent configs become downstream projections, while good habits you improvise directly inside a host can be absorbed back into your core.
+- **Don't mistake workarounds for preferences**: Repetitive glue steps forced by current tool limitations (like manually copying context across sessions) are quarantined on an "accommodations to eliminate" list — retired as soon as tools improve, never fossilized as permanent instructions.
+- **Put rules where they cost the least attention**: Not everything belongs in an always-on prompt. Deterministic red lines belong in execution hooks or permissions where they cost zero context tokens; multi-step domain routines belong in on-demand skills; always-on rules stay lean and reserved for genuine cross-cutting trade-offs.
+- **Bounded trials, default pruning**: Jianhe caps active workflow experiments at **5** by default. Every new rule or habit states what tangible relief it should bring and when to review it. Experiments that expire without real positive evidence are proposed for removal, while rare, high-stakes safety boundaries are guarded separately so quiet months never cause accidental deletion.
+- **Zero daily overhead, safe rollback**: Jianhe is a pure Markdown skill — no CLI binary, no daemon, no database, and **zero reads or writes to `.jianhe/` during normal coding**. It steps in only when you ask to reflect, evaluate an idea, or clean house. Every approved edit snapshots before and after states, using three-way merge (`git merge-file`) on rollback so your later manual edits stay intact.
+
+![How Jianhe fits around your workflow](./assets/jianhe-flow.en.svg)
+
+---
+
+## Getting Started
+
+### 1. Install
+
+Unzip [`jianhe-v0.0.7.zip`](https://github.com/zzf2333/Jianhe/releases/download/v0.0.7/jianhe-v0.0.7.zip), copy the **`skill/jianhe` folder** into your agent's skill directory, and start a fresh session:
+
+| Agent | Skill Directory (Use `%USERPROFILE%` for `~` on native Windows) |
 | --- | --- |
-| Rebuilding configs from scratch whenever you switch agents or upgrade models | Keep one user-owned `.jianhe/CORE.md` (IR) and re-project across hosts on demand |
-| Ever-growing `AGENTS.md` / `CLAUDE.md` diluting instruction following or getting truncated | **Rigidity-first compilation**: **L0 Hooks → L1 Progressive Skills → L2 Always-on Rules (`≤12 KB` cap)** |
-| Manual glue workarounds solidified into permanent prompt instructions | Isolated as **`A<n>` Tool Accommodations** targeted for elimination as hosts evolve |
-| Append-only rule graveyards with no exit criteria or safe rollback | **Dual-track bounded RSI**: `≤5` active hypotheses pruned by default + `git merge-file` 3-way revert |
+| **Claude Code** | `~/.claude/skills/jianhe/` |
+| **Codex** | `~/.agents/skills/jianhe/` |
+| **Antigravity (`agy`)** | `~/.gemini/config/skills/jianhe/` or `~/.agents/skills/jianhe/` (or point `skills.json` at its parent folder) |
+| **Pi** | `~/.pi/agent/skills/jianhe/` |
 
----
-
-## Core Design Principles
-
-- **Separate User Core from Replaceable Exoskeletons (`L0 → L3`)**: `.jianhe/CORE.md` stores only explicit, falsifiable engineering priorities, quality bars, domain workflows, and trust boundaries confirmed in your own words — zero black-box psychological guessing. Projections follow a strict **rigidity gradient**: deterministic red lines compile to **L0 execution gates** (`PreToolUse`/`Stop` hooks, sandbox permissions — zero context tax); multi-step procedures compile to **L1 progressive skills**; only global trade-offs stay in **L2 always-on rules**, physically isolating host-specific syntax from shared cross-host sources.
-- **Strip Out Tool Accommodations (`A<n>`)**: Repetitive human glue forced by current context or tool gaps is quarantined in `A<n>` as debt to retire — never fossilized as "user preference".
-- **Dual-Track Bounded Metabolism (No Rule Graveyards)**: Jianhe separates **`Efficiency Hypotheses`** (`WIP ≤ 5`, expiring after 30 days or 3 relevant tasks and proposed for pruning when lacking real positive evidence) from strictly scoped **`Boundary Axioms`** (high-consequence safety/auth red lines verified by `0 violations & 0 false blocks`, protected against naive `N=0` calendar deletion). Simultaneously, **L2 always-on rules enforce a cumulative `≤12 KB` budget** (`<80%` of host hard caps), requiring L0/L1 offloading or pruning before new L2 entries land.
-- **Single-Entrypoint Pure Skill, Zero Daily Overhead**: Delivered as one self-contained directory (`skill/jianhe/`) — no CLI binary, no daemon, no database. **Normal coding sessions never read or write `.jianhe/`.** Inside Jianhe, progressive sub-modes (`discover`, `project`, `converge`, plus a 10-second fast-capture branch) load on demand and chain seamlessly in one session.
-- **Human-in-the-Loop & Deterministic 3-Way Revert**: Discussion never implies write permission. Every approved change records `before / after` snapshots; reverting an expired experiment runs side-effect-free `git merge-file -p <current> <after> <before>` to strip only the original change while **preserving 100% of your subsequent manual edits** (pausing safely on overlapping hunks). File writes, host reload status, and real workflow improvement are reported strictly separately.
-
-```mermaid
-flowchart LR
-    W["Real Work: Intent · Corrections · Immediate Diffs"] --> J["Single Skill: jianhe (Bootstrap · Review · Fast Capture)"]
-    J -->|"Confirmed wording"| C["CORE.md: User Core (Authoritative IR)"]
-    C -->|"Rigidity-first compile + WIP & L2 gates"| P["Exoskeletons (L0 Hooks / L1 Skills / L2 Rules ≤12KB)"]
-    P -->|"Claude Code · Codex · agy · Pi (Zero daily .jianhe I/O)"| W
-    P -->|"Dual-track convergence / Manual edits"| M["converge: Graduate · git 3-way revert · Reverse-absorb"]
-    M -->|"Evolve Core / Reclaim budget"| C
-```
-
----
-
-## Quick Start
-
-### 1. Install & Upgrade
-
-**Option A: One-Line Install / Upgrade (macOS / Linux)**
-
-Set `TARGET_DIR` to your host's skill directory and run (automatically cleans up legacy `v0.0.5` `jianhe-*` directories):
+On macOS or Linux, you can also set `TARGET_DIR` to the folder above and install or upgrade in one step (cleans up legacy `v0.0.5` `jianhe-*` folders while keeping `~/.jianhe/` intact):
 
 ```bash
 TARGET_DIR="$HOME/.agents/skills" && tmp="$(mktemp -d)" && \
-  curl -fsSL https://github.com/zzf2333/Jianhe/releases/download/v0.0.6/jianhe-v0.0.6.zip -o "$tmp/jianhe.zip" && \
+  curl -fsSL https://github.com/zzf2333/Jianhe/releases/download/v0.0.7/jianhe-v0.0.7.zip -o "$tmp/jianhe.zip" && \
   unzip -q "$tmp/jianhe.zip" -d "$tmp" && mkdir -p "$TARGET_DIR" && \
   rm -rf "$TARGET_DIR/jianhe" "$TARGET_DIR/jianhe-review" "$TARGET_DIR/jianhe-improve" "$TARGET_DIR/jianhe-maintain" && \
-  cp -R "$tmp/jianhe-v0.0.6/skill/jianhe" "$TARGET_DIR/jianhe" && rm -rf "$tmp"
+  cp -R "$tmp/jianhe-v0.0.7/skill/jianhe" "$TARGET_DIR/jianhe" && rm -rf "$tmp"
 ```
 
-**Option B: Manual Archive Install (macOS / Linux / Windows)**
+### 2. Start a Conversation
 
-1. Download [`jianhe-v0.0.6.zip`](https://github.com/zzf2333/Jianhe/releases/download/v0.0.6/jianhe-v0.0.6.zip) and verify against `SHA256SUMS`.
-2. Copy the complete `skill/jianhe` directory (keeping `modes/` and `references/` intact) into your host's skill folder and start a new session:
+No setup commands or forms needed — just talk to `jianhe` in plain language (bundled reference files are authored in Chinese, while conversation follows your language):
 
-| Host | User-Level Skill Location (Map `~` to `%USERPROFILE%` on native Windows) |
-| --- | --- |
-| **Antigravity (`agy`)** | `~/.gemini/config/skills/jianhe/`, `~/.gemini/antigravity-cli/skills/jianhe/`, or `~/.agents/skills/jianhe/`; or mount zero-copy via `entries` (absolute parent path) in `~/.gemini/config/skills.json` |
-| **Claude Code** | `~/.claude/skills/jianhe/` |
-| **Codex** | `~/.agents/skills/jianhe/` |
-| **Pi** | `~/.pi/agent/skills/jianhe/` |
+- **Distill your existing setup (great first run)**
+  > "First time using jianhe. Look through my current global instructions across agents and recent commits here: separate my real working standards from outdated model patches and manual workarounds. Give me a diagnosis first without editing files."
+- **Quick-save a rule mid-task**
+  > "Use jianhe to save a candidate: verify cross-module changes through real entrypoints instead of implementation-locking mocks. Drop it into pending candidates so I can get back to work."
+- **Reflect & evaluate a new idea**
+  > "Use jianhe to check where I kept interrupting or hand-fixing commits lately — and see if this new workflow fits me, ideally as a hook or on-demand skill rather than extra always-on prompt text."
+- **Prune old rules or switch agents**
+  > "I just moved my daily work to agy. Use jianhe to check which of my past experiments actually helped, revert the dead weight, and align my core setup for agy."
 
-> [!IMPORTANT]
-> **Upgrading from `v0.0.5` or earlier**: Remove the three legacy folders (`jianhe-review`, `jianhe-improve`, `jianhe-maintain`) from all skill directories / `skills.json` before placing `jianhe/`. Existing `~/.jianhe/` data from `v0.0.4/v0.0.5` works out of the box without migration; `v0.0.3` items remain preserved for batched triage.
+### 3. What Lives in `~/.jianhe/`
 
-### 2. Talk to `jianhe` in Plain Language
-
-No init commands or config forms required — Note that bundled skill specifications are currently authored in Chinese while cross-language interaction follows your prompt and host rules:
-
-- **Day 0 Reverse Bootstrap (Best first run)**: `"First time using jianhe. Scan my current global agent instructions and recent commits in this repo: extract real CORE.md candidates, flag outdated model patches, tool accommodations, and cross-host conflicts. Diagnosis only — don't edit files yet."`
-- **10-Second Fast Capture**: `"Use jianhe to quick-capture a candidate: always verify cross-module changes via real E2E entrypoints rather than implementation-locking mocks. Save to pending candidates only so I can keep coding."`
-- **Periodic Drift & Signal Review**: `"Use jianhe to review my recent sessions since last check: where did I repeatedly interrupt or hand-patch commits right after the agent, and have my host configs drifted or exceeded the L2 budget?"`
-- **Evaluate & Compile New Workflows**: `"Use jianhe to evaluate whether this workflow fits my CORE.md. Prefer compiling deterministic checks into an agy/Claude PreToolUse hook or on-demand skill instead of bloating AGENTS.md."`
-- **Converge & Prune**: `"I just switched my primary CLI to agy. Use jianhe to audit my active experiments, revert expired ones with zero evidence, and align my exoskeleton for agy."`
-
-### 3. On-Demand User Directory (`~/.jianhe/`)
-
-Created lazily only when invoking `jianhe`, kept outside project repos, and never used to copy secret values:
+Created on demand in your home directory, kept outside project repositories, and never used to copy credentials:
 
 ```text
 .jianhe/
-├── CORE.md            # Authoritative User Core (4 confirmed sections / pending candidates / A<n> accommodations)
-├── README.md          # Bounded RSI board (Validating ≤5 / Pending ≤5 / Active Axioms / L2 byte level)
-├── assets/<item>/     # L0-L3 projection docs, host-agnostic sources & traceability tables
-└── logs/<task>/       # Two-layer log.md (evidence, exact approvals, cursors) & backups/{before,after}
+├── CORE.md            # Your working core (confirmed standards / pending candidates / tool workarounds)
+├── README.md          # Active board (up to 5 active trials / up to 5 pending ideas / next review date)
+├── assets/<name>/     # Cross-agent projection notes and traceability map
+└── logs/<task>/       # Session evidence, exact approvals, and before/after snapshots
 ```
+
+For full mechanics, see the bundled references: [`contract.md`](./skill/jianhe/references/contract.md), [`signal-reading.md`](./skill/jianhe/references/signal-reading.md), and [`hosts.md`](./skill/jianhe/references/hosts.md).
 
 ---
 
-## Verification Status & Known Boundaries
+## Status & Known Boundaries
 
-Current status: **Pre-release (`v0.0.6`)**, pure Markdown skill package with no code test runner:
+Jianhe is currently in **Pre-release (`v0.0.7`)**:
 
-- **Verified**: Version parity (`0.0.6`), 100% reachable relative links and single-folder self-containment across `skill/jianhe/` and root docs, two rounds of independent fresh-context specification review (`P0=0, P1=0`), and four isolated out-of-repo sandbox E2E runs (`S1` Day 0 reverse bootstrap + `agy` dual-track `transcript.jsonl` single-line lookup + `24 KB` truncation & bare-symlink hazard detection; `S2` `converge → project` chaining + `N=0` `Boundary Axiom` preservation + `agy` `.agents/hooks.json` `PreToolUse` blocking + `git merge-file` `exit=1` conflict pause; `S3a` 10-second fast capture creating `CORE.md` without loading `modes/*`; `S3b` `git merge-file` `exit=0` surgical revert preserving subsequent user edits).
-- **Not Yet Verified in Production**: Native auto-discovery comparison across all three Antigravity surfaces (`agy` CLI / 2.0 / IDE) alongside Claude Code, Codex, and Pi; native Windows PowerShell path edge cases; and multi-month real-world convergence curves under the `12 KB` L2 budget.
-- **Feedback**: Open an [Issue](https://github.com/zzf2333/Jianhe/issues) (include `v0.0.6`, host version, and redacted `log.md` excerpts — never attach tokens or private code) or join [Discussions](https://github.com/zzf2333/Jianhe/discussions).
+- **What has been verified**: Archive integrity and relative link checks, two rounds of independent specification review, and isolated sandbox walkthroughs covering legacy config distillation, cross-agent symlink and rule-truncation detection, `Antigravity` dual-track transcript reading, hook enforcement, and `git merge-file` rollbacks that preserve subsequent manual edits while pausing safely on conflicts.
+- **What remains to be proven in the wild**: Long-horizon day-to-day auto-invocation across all four agents, native Windows path edge cases, and multi-month convergence feel over sustained real projects.
+
+Questions, rough edges, or workflow stories are welcome in [Issues](https://github.com/zzf2333/Jianhe/issues) and [Discussions](https://github.com/zzf2333/Jianhe/discussions) (please strip private paths and secrets before sharing log excerpts).
 
 ---
 
