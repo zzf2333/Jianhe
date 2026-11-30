@@ -33,7 +33,7 @@ metadata:
 1. **建立日志与核实轨迹**：按 [contract.md](./references/contract.md) 第 2 节解析四级日志位置（默认 `.jianhe/logs/YYYYMMDD-HHmmss-jianhe/log.md`），结合 [hosts.md](./references/hosts.md) 核实可获取的本次原生轨迹线索并尽早建档。
 2. **快检 `.jianhe/` 现场**：只读检查 `CORE.md` 是否存在、根 `README.md` 的 `在验证`（上限 `≤5`）与 `待决定`（上限 `≤5`）水位及到期项、受管宿主 L2 常驻文件字节水位（默认健康预算 `≤12 KB`）。
 3. **按意图精准加载对应规程**（仅读取本次所需文件，不无故全量加载）：
-   - **快记直通（10 秒瞬时态）**：用户工作中途仅要求“把刚才这条规则/痛点记入 Jianhe 候选，继续干活” → 不读三模式文件，直接按 [contract.md](./references/contract.md) 第 1.1、2、3 节记录批准原话、备份读回并将条目写入 `CORE.md`“待确认候选”或“`A<n>` 工具迁就清单”，读回确认后即刻归还控制权。
+   - **快记直通（10 秒瞬时态）**：用户工作中途仅要求“把刚才这条规则/痛点记入 Jianhe 候选，继续干活” → 不读三模式文件，直接按 [contract.md](./references/contract.md) 第 1.1、2、3 节记录批准原话、准备恢复依据（已有 `CORE.md` 存 `before` 读回，尚不存在则注明改前不存在）并将条目写入 `CORE.md`“待确认候选”或“`A<n>` 工具迁就清单”，读回保存 `after` 后即刻归还控制权。
    - **发现、Day 0 破冰与漂移排查** → 读取 [modes/discover.md](./modes/discover.md) 及 [signal-reading.md](./references/signal-reading.md)（首次接管存量配置、定期复盘、从纠偏提炼 `C`/`A`、核查跨宿主漂移）。
    - **定锚、方案评估与跨宿主刚度投影** → 读取 [modes/project.md](./modes/project.md) 及 [hosts.md](./references/hosts.md)（评估外部技巧/工具、检查 WIP 与 L2 存量双门禁、设计 L0–L3 投影并获准落地）。
    - **到期验证、剪枝撤回与双向对齐** → 读取 [modes/converge.md](./modes/converge.md)（结算在验证 `Hypothesis` 与核验 `Axiom`、执行 `git merge-file` 三方恢复、反向吸收宿主手改、Jianhe 元自评；若 `project` 遇 WIP/L2 满额阻塞，先串联本模式瘦身腾位）。
