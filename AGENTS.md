@@ -33,6 +33,6 @@
 
 ## 测试版迭代
 
-- `v0.0.x` 用于 `v0.1.0` 定型前的架构演进与修复更新。`VERSION` 与 `skill/jianhe/SKILL.md` 的 `metadata.version` 保持一致，发布包只含 `README.md`、`LICENSE`、`VERSION` 和完整 `skill/jianhe/` 目录。
+- `v0.0.x` 用于 `v0.1.0` 定型前的架构演进与修复更新。`VERSION` 与 `skill/jianhe/SKILL.md` 的 `metadata.version` 保持一致，发布包只含 `README.md`、`README.en.md`、`LICENSE`、`VERSION` 和完整 `skill/jianhe/` 目录。
 - 在用户明确授权发布更新时，按目标 → 分支实现 → 独立审查与沙箱验证 → 合并 → 发布测试更新推进；仅获准本地改造时停在工作分支交付核验结果，不擅自推送、合并、发版或改动本机真实使用目录。
 - 已发布标签和附件不覆盖，新改动使用新版本号。发布前核对提交、压缩包结构、版本、SHA256、本地引用与已知限制，发布后读回标签和附件；不把预发布说成全面验收通过。
